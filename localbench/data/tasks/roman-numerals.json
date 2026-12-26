@@ -1,0 +1,10 @@
+{
+  "id": "roman-numerals",
+  "title": "Roman Numerals",
+  "difficulty": "medium",
+  "prompt": "Write a function to_roman(n) that converts an integer n (1 <= n <= 3999) to its Roman numeral string representation. Raise ValueError for out-of-range inputs.",
+  "entry_point": "to_roman",
+  "test_code": "from solution import to_roman\n\ndef test_1():\n    assert to_roman(1) == 'I'\n\ndef test_4():\n    assert to_roman(4) == 'IV'\n\ndef test_1994():\n    assert to_roman(1994) == 'MCMXCIV'\n\ndef test_out_of_range():\n    try:\n        to_roman(0)\n        assert False\n    except ValueError:\n        pass",
+  "reference_solution": "def to_roman(n):\n    if not 1 <= n <= 3999:\n        raise ValueError('Input must be between 1 and 3999')\n    vals = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    result = []\n    for value, numeral in vals:\n        while n >= value:\n            result.append(numeral)\n            n -= value\n    return ''.join(result)",
+  "tags": ["math", "strings"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fizzbuzz",
+  "title": "FizzBuzz",
+  "difficulty": "easy",
+  "prompt": "Write a function fizzbuzz(n) that returns a list of strings representing the numbers from 1 to n. For multiples of 3, use 'Fizz'. For multiples of 5, use 'Buzz'. For multiples of both, use 'FizzBuzz'. Otherwise, use the string representation of the number.",
+  "entry_point": "fizzbuzz",
+  "test_code": "from solution import fizzbuzz\n\ndef test_basic():\n    assert fizzbuzz(1) == ['1']\n\ndef test_fizz():\n    assert fizzbuzz(3) == ['1', '2', 'Fizz']\n\ndef test_buzz():\n    assert fizzbuzz(5) == ['1', '2', 'Fizz', '4', 'Buzz']\n\ndef test_fizz_buzz():\n    assert fizzbuzz(15)[-1] == 'FizzBuzz'",
+  "reference_solution": "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append('FizzBuzz')\n        elif i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        else:\n            result.append(str(i))\n    return result",
+  "tags": ["math", "strings"]
+}

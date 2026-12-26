@@ -1,0 +1,10 @@
+{
+  "id": "word-count",
+  "title": "Word Count",
+  "difficulty": "easy",
+  "prompt": "Write a function word_count(text) that returns a dictionary mapping each lowercase word to its frequency. Words are split on whitespace. Strip punctuation characters .,!?;: from the beginning and end of each word before counting.",
+  "entry_point": "word_count",
+  "test_code": "from solution import word_count\n\ndef test_basic():\n    assert word_count('hello world hello') == {'hello': 2, 'world': 1}\n\ndef test_punctuation():\n    res = word_count('Hello, world! Hello.')\n    assert res['hello'] == 2\n    assert res['world'] == 1\n\ndef test_empty():\n    assert word_count('') == {}\n\ndef test_single():\n    assert word_count('test') == {'test': 1}",
+  "reference_solution": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        cleaned = word.strip('.,!?;:')\n        if cleaned:\n            counts[cleaned] = counts.get(cleaned, 0) + 1\n    return counts",
+  "tags": ["strings", "text"]
+}

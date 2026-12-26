@@ -1,0 +1,10 @@
+{
+  "id": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "medium",
+  "prompt": "Write a function merge_intervals(intervals) that takes a list of intervals [start, end] and merges overlapping or touching intervals. Return the merged intervals sorted by start time.",
+  "entry_point": "merge_intervals",
+  "test_code": "from solution import merge_intervals\n\ndef test_basic():\n    assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\n\ndef test_overlapping():\n    assert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\n\ndef test_no_overlap():\n    assert merge_intervals([[1, 2], [4, 5]]) == [[1, 2], [4, 5]]\n\ndef test_empty():\n    assert merge_intervals([]) == []",
+  "reference_solution": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        if current[0] <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], current[1])\n        else:\n            merged.append(current)\n    return merged",
+  "tags": ["lists", "algorithms"]
+}

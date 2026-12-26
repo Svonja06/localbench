@@ -1,0 +1,10 @@
+{
+  "id": "valid-brackets",
+  "title": "Valid Brackets",
+  "difficulty": "medium",
+  "prompt": "Write a function is_balanced(s) that returns True if the string s has valid bracket nesting for '()', '[]', '{}', ignoring other characters. Otherwise, return False.",
+  "entry_point": "is_balanced",
+  "test_code": "from solution import is_balanced\n\ndef test_valid():\n    assert is_balanced('()[]{}') is True\n\ndef test_invalid():\n    assert is_balanced('(]') is False\n\ndef test_nested():\n    assert is_balanced('{[()]}') is True\n\ndef test_empty():\n    assert is_balanced('') is True\n\ndef test_extra():\n    assert is_balanced('a(b)c[d]e{f}') is True",
+  "reference_solution": "def is_balanced(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack or stack[-1] != mapping[char]:\n                return False\n            stack.pop()\n    return len(stack) == 0",
+  "tags": ["strings", "stacks"]
+}

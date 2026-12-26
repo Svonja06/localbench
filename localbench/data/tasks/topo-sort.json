@@ -1,0 +1,10 @@
+{
+  "id": "topo-sort",
+  "title": "Topological Sort",
+  "difficulty": "hard",
+  "prompt": "Write a function topo_sort(deps) that performs a topological sort on a dependency graph. deps maps each node to a list of its prerequisites. Return a list of nodes in valid order. Use alphabetical tie-breaking. Raise ValueError on cycles.",
+  "entry_point": "topo_sort",
+  "test_code": "from solution import topo_sort\n\ndef test_basic():\n    deps = {'A': ['B', 'C'], 'B': ['C'], 'C': []}\n    assert topo_sort(deps) == ['C', 'B', 'A']\n\ndef test_cycle():\n    try:\n        topo_sort({'A': ['B'], 'B': ['A']})\n        assert False\n    except ValueError:\n        pass\n\ndef test_empty():\n    assert topo_sort({}) == []\n\ndef test_single():\n    assert topo_sort({'A': []}) == ['A']",
+  "reference_solution": "def topo_sort(deps):\n    in_degree = {node: 0 for node in deps}\n    adj = {node: [] for node in deps}\n    for node, prereqs in deps.items():\n        for p in prereqs:\n            if p not in adj:\n                adj[p] = []\n                in_degree[p] = 0\n            adj[p].append(node)\n            in_degree[node] += 1\n\n    queue = sorted([n for n, d in in_degree.items() if d == 0])\n    result = []\n    while queue:\n        node = queue.pop(0)\n        result.append(node)\n        for neighbor in adj[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n                queue.sort()\n\n    if len(result) != len(in_degree):\n        raise ValueError('Cycle detected')\n    return result",
+  "tags": ["graphs", "algorithms"]
+}
