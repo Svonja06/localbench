@@ -1,0 +1,10 @@
+{
+  "id": "flatten-list",
+  "title": "Flatten List",
+  "difficulty": "easy",
+  "prompt": "Write a function flatten(nested) that takes a list containing integers and sublists of arbitrary depth, and returns a single flat list of all integers.",
+  "entry_point": "flatten",
+  "test_code": "from solution import flatten\n\ndef test_simple():\n    assert flatten([1, [2, 3], [4]]) == [1, 2, 3, 4]\n\ndef test_deep():\n    assert flatten([1, [2, [3, [4]]]]) == [1, 2, 3, 4]\n\ndef test_empty():\n    assert flatten([]) == []\n\ndef test_flat():\n    assert flatten([1, 2, 3]) == [1, 2, 3]",
+  "reference_solution": "def flatten(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result",
+  "tags": ["lists", "recursion"]
+}

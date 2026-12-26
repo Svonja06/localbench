@@ -1,0 +1,10 @@
+{
+  "id": "sudoku-valid",
+  "title": "Sudoku Validator",
+  "difficulty": "hard",
+  "prompt": "Write a function is_valid_sudoku(board) that checks if a 9x9 Sudoku board is valid. The board is a list of 9 strings of length 9, with '.' representing empty cells. A board is valid if no row, column, or 3x3 subgrid contains duplicate digits 1-9.",
+  "entry_point": "is_valid_sudoku",
+  "test_code": "from solution import is_valid_sudoku\n\ndef test_valid():\n    board = [\n        '53..7....', '6..195...', '.98....6.',\n        '8...6...3', '4..8.3..1', '7...2...6',\n        '.6....28.', '...419..5', '....8..79'\n    ]\n    assert is_valid_sudoku(board) is True\n\ndef test_invalid_row():\n    board = [\n        '55..7....', '6..195...', '.98....6.',\n        '8...6...3', '4..8.3..1', '7...2...6',\n        '.6....28.', '...419..5', '....8..79'\n    ]\n    assert is_valid_sudoku(board) is False\n\ndef test_empty():\n    board = ['.........'] * 9\n    assert is_valid_sudoku(board) is True\n\ndef test_invalid_col():\n    board = [\n        '1........', '1........', '.........', '.........', '.........',\n        '.........', '.........', '.........', '.........'\n    ]\n    assert is_valid_sudoku(board) is False",
+  "reference_solution": "def is_valid_sudoku(board):\n    for i in range(9):\n        row = set()\n        col = set()\n        for j in range(9):\n            r = board[i][j]\n            c = board[j][i]\n            if r != '.':\n                if r in row: return False\n                row.add(r)\n            if c != '.':\n                if c in col: return False\n                col.add(c)\n    for box_r in range(3):\n        for box_c in range(3):\n            seen = set()\n            for i in range(3):\n                for j in range(3):\n                    val = board[box_r * 3 + i][box_c * 3 + j]\n                    if val != '.':\n                        if val in seen: return False\n                        seen.add(val)\n    return True",
+  "tags": ["arrays", "validation"]
+}

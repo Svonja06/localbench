@@ -1,0 +1,10 @@
+{
+  "id": "dijkstra",
+  "title": "Dijkstra Shortest Path",
+  "difficulty": "hard",
+  "prompt": "Write a function shortest_path(graph, start, goal) that finds the shortest path in a weighted directed graph. graph is a dict mapping node names to dicts of neighbor names and weights. Return a tuple (distance, path). If unreachable, return (-1, []).",
+  "entry_point": "shortest_path",
+  "test_code": "from solution import shortest_path\n\ndef test_basic():\n    graph = {'A': {'B': 1, 'C': 4}, 'B': {'C': 2, 'D': 5}, 'C': {'D': 1}, 'D': {}}\n    dist, path = shortest_path(graph, 'A', 'D')\n    assert dist == 4\n    assert path == ['A', 'B', 'C', 'D']\n\ndef test_unreachable():\n    graph = {'A': {}, 'B': {}}\n    dist, path = shortest_path(graph, 'A', 'B')\n    assert dist == -1\n    assert path == []\n\ndef test_same():\n    dist, path = shortest_path({'A': {}}, 'A', 'A')\n    assert dist == 0\n    assert path == ['A']",
+  "reference_solution": "import heapq\n\ndef shortest_path(graph, start, goal):\n    pq = [(0, start, [start])]\n    visited = set()\n    while pq:\n        cost, node, path = heapq.heappop(pq)\n        if node == goal:\n            return cost, path\n        if node in visited:\n            continue\n        visited.add(node)\n        for neighbor, weight in graph.get(node, {}).items():\n            if neighbor not in visited:\n                heapq.heappush(pq, (cost + weight, neighbor, path + [neighbor]))\n    return -1, []",
+  "tags": ["graphs", "algorithms"]
+}

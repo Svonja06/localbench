@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>localbench</title>
+<style>
+  body { background: #1e1e1e; color: #d4d4d4; font-family: monospace; padding: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+  th, td { border: 1px solid #444; padding: 8px; text-align: left; }
+  th { background: #333; }
+  tr:hover { background: #2d2d2d; cursor: pointer; }
+  .detail { display: none; }
+  .active { display: block; }
+  h2 { color: #569cd6; }
+</style>
+</head>
+<body>
+<h1>localbench</h1>
+<div id="runs">
+<h2>Runs</h2>
+<table id="runs-table">
+<thead><tr><th>ID</th><th>Status</th><th>Started</th><th>Models</th><th>#Tasks</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div id="detail" class="detail">
+<h2 id="detail-title">Run Detail</h2>
+<h3>Leaderboard</h3>
+<table id="leaderboard-table">
+<thead><tr><th>Rank</th><th>Model</th><th>Passed</th><th>Pass Rate</th><th>Tokens/s</th><th>Avg Gen (s)</th><th>Max GPU MB</th></tr></thead>
+<tbody></tbody>
+</table>
+<h3>Results</h3>
+<table id="results-table">
+<thead><tr><th>Task</th><th>Attempt</th><th>Passed</th><th>Error</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<script>
+async function loadRuns() {
+  const res = await fetch("/api/runs");
+  const runs = await res.json();
+  const tbody = document.querySelector("#runs-table tbody");
+  tbody.innerHTML = "";
+  runs.forEach(run => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${run.id}</td><td>${run.status}</td><td>${run.started_at}</td><td>${run.models.join(", ")}</td><td>${run.task_ids.length}</td>`;
+    tr.onclick = () => loadRun(run.id);
+    tbody.appendChild(tr);
+  });
+}
+
+async function loadRun(id) {
+  const res = await fetch("/api/runs/" + id);
+  const data = await res.json();
+  document.getElementById("runs").style.display = "none";
+  document.getElementById("detail").style.display = "block";
+  document.getElementById("detail-title").textContent = "Run " + id;
+  
+  const lbTbody = document.querySelector("#leaderboard-table tbody");
+  lbTbody.innerHTML = "";
+  data.summary.forEach((s, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${i+1}</td><td>${s.model}</td><td>${s.tasks_passed}/${s.tasks_total}</td><td>${(s.pass_rate*100).toFixed(1)}%</td><td>${s.avg_tokens_per_second.toFixed(2)}</td><td>${s.avg_gen_seconds.toFixed(2)}</td><td>${s.max_gpu_mem_mb ?? '-'}</td>`;
+    lbTbody.appendChild(tr);
+  });
+
+  const rTbody = document.querySelector("#results-table tbody");
+  rTbody.innerHTML = "";
+  data.results.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${r.task_id}</td><td>${r.attempt}</td><td>${r.passed}</td><td>${r.error}</td>`;
+    rTbody.appendChild(tr);
+  });
+}
+
+loadRuns();
+</script>
+</body>
+</html>
